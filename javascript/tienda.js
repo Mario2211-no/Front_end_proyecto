@@ -34,5 +34,5 @@ function crear_item(product) {
 //funcion que usa map, ya que el for each requiere mas tipeo, y hace el mismo resultado.
 function draw_product(products) {
     const container = document.querySelector('.products_container');
-    container.innerHTML = products.map(p => crear_item(p))
+    container.innerHTML = products.map(p => crear_item(p)).join("")
 }
