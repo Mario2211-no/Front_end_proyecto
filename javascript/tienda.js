@@ -79,3 +79,22 @@ function agregarCarrito(product) {
 
     localStorage.setItem('shop_cart', JSON.stringify(carrito));
 }
+
+//funcionalidad de modal
+
+function abrir_modal(product){
+    document.getElementById('modalImg').src = product.image;
+    document.getElementById('modalImg').alt = product.title;
+    document.getElementById('modalTitulo').textContent = product.title;
+    document.getElementById('modalDesc').textContent = product.description;
+    document.getElementById('modalPrecio').textContent = `$${product.price.toFixed(2)}`;
+    document.getElementById('overlayModal').classList.add('visible');
+
+}
+
+function cerrar_modal(){
+    document.getElementById('overlayModal').classList.remove('visible')
+}
+document.addEventListener('DOMContentLoaded',()=>{
+    document.getElementById('btnCerrar').addEventListener('click',(cerrar_modal));
+})

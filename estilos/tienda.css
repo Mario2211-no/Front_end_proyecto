@@ -64,19 +64,70 @@
     max-height: 250px;
     max-width: 250px;
 }
-.ver_descripcion{
+
+.ver_descripcion {
     padding-top: .5rem;
     border-radius: 10%;
     background-color: rgb(226, 224, 204);
     font-weight: 600;
 }
-.ver_descripcion:hover{
+
+.ver_descripcion:hover {
     color: brown;
     text-decoration: underline;
 }
+
+.ver_descripcion:active {
+    color: rgb(0, 0, 0);
+}
+
+/*/boton/*/
 .product button {
     padding: .5rem;
     border-radius: 10%;
     background-color: rgb(226, 224, 204);
     font-weight: 600;
+}
+
+.product button:active {
+    background-color: rgb(75, 76, 2);
+    color: white;
+}
+
+.overlayModal {
+    margin-left: 10%;
+    margin-right: 10%;
+    opacity: 0;
+    inset: 0;
+    position: fixed;
+    pointer-events: none;
+}
+
+.overlayModal.visible {
+    opacity: 1;
+    pointer-events: all;
+    background-color: rgba(0, 0, 0, 0.452);
+}
+
+.modal_main {
+    z-index: 5;
+    color: white;
+    margin-top: 10rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-direction: column;
+}
+
+.modal_main button {
+    position: inherit;
+    margin-left: auto;
+    border-radius: 50%;
+    padding: 10px;
+    font-size: large;
+    background-color: rgba(36, 36, 36, 0.293);
+    color: white;
+}
+.modal_main img{
+    max-width: 300px;
 }
