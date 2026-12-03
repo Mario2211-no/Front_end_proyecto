@@ -21,11 +21,11 @@ function crear_item(product) {
                 <h4>${titulo}</h4>
                 <h5>$${product.price.toFixed(2)}</h5> 
             </div>
-            <a id="productBtn${product.id}" class="Ver-descripcion">
-                ver descripcion
+            <a id="productBtn${product.id}" class="ver_descripcion">
+                ver descripción
             </a>
-            <a id="btn_agregar-${product.id}" class="carito">
-                <i class="card_cart"></i> Agregar
+            <a id="btn_agregar-${product.id}" class="carrito">
+                <button class="card_cart">Agregar</button> 
             </a>
         </div>
     `;
@@ -34,5 +34,48 @@ function crear_item(product) {
 //funcion que usa map, ya que el for each requiere mas tipeo, y hace el mismo resultado.
 function draw_product(products) {
     const container = document.querySelector('.products_container');
-    container.innerHTML = products.map(p => crear_item(p)).join("")
+    container.innerHTML = products.map(p => crear_item(p)).join("");
+    eventoBtn();
+}
+
+//evento de click al boton de "agregar producto", para despues poder ser usado en local storage. y abrir el modal
+
+function eventoBtn() {
+    all_products.forEach(product => { //usar backticks
+        const boton = document.getElementById(`btn_agregar-${product.id}`)
+        if (boton) {
+            boton.addEventListener('click', () => {
+                agregarCarrito(product);
+            })
+        }
+
+        const btn_info = document.getElementById(`productBtn${product.id}`)
+        if (btn_info) {
+            btn_info.addEventListener('click', () => { abrir_modal(product) });
+        }
+    })
+}
+
+//agregar al carrito
+
+function agregarCarrito(product) {
+    let carrito = JSON.parse(localStorage.getItem('shop_cart')) || [];
+
+    const id_rep = carrito.findIndex(item => item.id === product.id);
+
+    //verificacion de elementos repetidos antes de añadir al carrito
+    if (id_rep !== -1) {
+        carrito[id_rep].cantidad++;
+    } else {
+
+        carrito.push({
+            id: product.id,
+            title: product.title,
+            price: product.price,
+            image: product.image,
+            cantidad: 1
+        })
+    }
+
+    localStorage.setItem('shop_cart', JSON.stringify(carrito));
 }
