@@ -20,6 +20,9 @@
     align-items: center;
     margin-left: 1.5rem;
     padding-left: 1rem;
+    position: sticky;
+    top: 200px;
+    z-index: -1;
 }
 .categorias button{
     padding: 1rem;

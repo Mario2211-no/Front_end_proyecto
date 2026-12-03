@@ -9,6 +9,7 @@ header {
     width: 100vw;
     max-height: 150px;
     position: sticky;
+    top: 0;
     font-weight: 600;
     font-size: 1.5rem;
     background-color: rgb(226, 224, 204);
